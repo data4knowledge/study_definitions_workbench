@@ -38,7 +38,7 @@ The application has two modes controlled by the `SINGLE_USER` variable:
 | `DATABASE_NAME` | Database filename (e.g. `production.db`) |
 | `DATAFILE_PATH` | Directory for uploaded/generated data files |
 | `LOCALFILE_PATH` | Path to local files within the volume |
-| `CDISC_CORE_CACHE_PATH` | Directory for the CDISC CORE validation cache (JSONata files, XSD schemas, rules, CT packages). Should live on the mounted volume so it survives restarts — a cold cache can take several minutes to rebuild. Leave unset to fall through to the USDM4 platform default (ephemeral inside a container). |
+| `CDISC_CORE_CACHE_PATH` | Directory for the CDISC CORE validation cache (rules, CT packages). Should live on the mounted volume so it survives restarts — a cold cache can take several minutes to rebuild. Leave unset to fall through to the USDM4 platform default (ephemeral inside a container). |
 | `ADDRESS_SERVER_URL` | URL for the external address server |
 | `SINGLE_USER` | `True` for single-user mode, `False` for multi-user email-code login |
 | `FILE_PICKER` | `browser` for standard browser uploads, `os` for the built-in server-side picker |

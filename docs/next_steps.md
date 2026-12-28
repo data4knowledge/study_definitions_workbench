@@ -8,10 +8,10 @@ discussion context.
 When an item lands, move it to an "Archive" section at the bottom with
 a pointer to the branch / PR.
 
-## Deployment (2026-10-14)
+## Deployment (2026-12-28)
 
-- **The image cannot build until usdm4_protocol 0.11.0 is on PyPI.** `requirements.txt` needs `usdm4_protocol>=0.11.0`; PyPI's latest is 0.10.0. Publish, then build.
-- **Golden files regenerated on 2026-11-20** (Excel pilot and the four M11 goldens) against the local usdm4_excel and usdm4_protocol, both now reporting 0.12.0. Their generated ids changed. The deploy `requirements.txt` floors were not checked against 0.12.0.
+- **The image cannot build until these are on PyPI**, in this order: usdm4 0.31.0, usdm4_protocol 0.12.0 (local version still reads 0.12.0.a8-25), usdm4_fhir 0.18.0. PyPI on 2026-12-28 has 0.30.0, 0.11.0 and 0.16.0. raw_docx 0.17.0 is there. A push to main starts the Fly deploy, so publish first.
+- **Golden files** were regenerated on 2026-12-28 against the local packages. The four M11 goldens hold `systemVersion` 0.12.0.a8-25, so regenerate them once more when usdm4_protocol is 0.12.0, before the SDW release.
 - **AI in a deployed environment** needs `USE_AI=true` and `usdm4_protocol[ai]` in that build; the deploy `requirements.txt` carries neither.
 
 ## M11 validation

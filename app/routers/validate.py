@@ -222,21 +222,21 @@ async def _process_usdm_engine(request: Request, user: User, source: str, engine
         full_path, _filename, _exists = files.path("usdm")
         # Pass the configured CORE cache path (empty string falls through
         # to the USDM4 platform default). This keeps the downloaded
-        # JSONata files, XSD schemas, rules, and CT packages on the
-        # mounted volume so they survive container restarts — a cold
-        # cache run can take several minutes.
+        # rules and CT packages on the mounted volume so they survive
+        # container restarts — a cold cache run can take several minutes.
         usdm = USDM4(cache_dir=application_configuration.cdisc_core_cache_path or None)
         if engine == "cdisc":
             results = usdm.validate_core(full_path)
             findings = project_usdm_cdisc_result(results)
             # CDISC's CORE engine returns a rich run-level context
-            # (rules executed / skipped, execution errors, CT packages
+            # (rules executed, execution errors, CT packages
             # loaded, …) that the d4k engine has no equivalent for.
             # Surface it via the results-page header card.
             # ``project_usdm_cdisc_summary`` returns ``{}`` for non-CDISC
             # / None inputs so the template can use a single
             # ``{% if summary %}`` guard.
             summary = project_usdm_cdisc_summary(results)
+            messages.extend(summary.get("load_errors", []))
             download_kind = "usdm-cdisc-findings"
             download_title = "USDM v4 CDISC Findings"
             download_sheet = "USDM CDISC Findings"

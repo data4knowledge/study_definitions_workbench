@@ -66,7 +66,7 @@ async def test_validate_usdm_post(mocker, monkeypatch):
     results_mock = MagicMock()
     results_mock.findings = []
     results_mock.rules_executed = 0
-    results_mock.rules_skipped = 0
+    results_mock.load_errors = ["Rules not loaded: no API key"]
     results_mock.execution_errors = []
     results_mock.ct_packages_loaded = []
     results_mock.ct_packages_available = 0
@@ -75,6 +75,7 @@ async def test_validate_usdm_post(mocker, monkeypatch):
     usdm4_instance.validate_core.return_value = results_mock
     response = await async_client.post("/validate/usdm")
     assert response.status_code == 200
+    assert "Rules not loaded: no API key" in response.text
     assert mock_called(uc)
 
 

@@ -1,7 +1,12 @@
-<h5>Release 0.47.0, 2026-10-nn</h5>
+<h5>Release 0.47.0, 2026-12-nn</h5>
 
-- Tidy up FHIR server endpoint handling (issue ##)
-- Update for new package dependencies
+- Tidy up FHIR server endpoint handling and add an optional default FHIR server (issue 75)
+- Remove FHIR PRISM 2 support, existing PRISM 2 imports are deleted on upgrade
+- Refuse USDM files that are not valid USDM v4 and show the reason (issue 79)
+- Fix download of large sets of validation findings (issue 80)
+- Show finding severity and rule loading errors in the CDISC CORE results
+- Improve display of M11 overall design, objectives and interventions
+- Updates to usdm4, usdm4_protocol, usdm4_fhir and raw_docx
 
 <h5>Release 0.46.0, 2026-08-14</h5>
 

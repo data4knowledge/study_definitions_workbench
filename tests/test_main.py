@@ -1,3 +1,6 @@
+import html
+import json
+import re
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -936,10 +939,22 @@ def test_usdm_explore(mocker, monkeypatch):
     )
     mock_ds = mocker.patch("app.main.DataStore")
     mock_ds_instance = MagicMock()
-    mock_ds_instance._klasses = {"Wrapper": {}, "Study": {"data": "test"}}
+    mock_ds_instance.all_instances.return_value = [
+        {"id": "S1", "instanceType": "Study"},
+        {"id": "C1", "instanceType": "Code", "decode": "one"},
+        {"id": "C2", "instanceType": "Code", "decode": "two"},
+    ]
     mock_ds.return_value = mock_ds_instance
     response = client.get("/versions/1/usdmExplore")
     assert response.status_code == 200
+    value = re.search(r'id="json_input".*?value="(.*?)"/>', response.text, re.DOTALL)
+    assert json.loads(html.unescape(value.group(1))) == {
+        "Study": {"S1": {"id": "S1", "instanceType": "Study"}},
+        "Code": {
+            "C1": {"id": "C1", "instanceType": "Code", "decode": "one"},
+            "C2": {"id": "C2", "instanceType": "Code", "decode": "two"},
+        },
+    }
 
 
 def test_usdm_diff(mocker, monkeypatch):

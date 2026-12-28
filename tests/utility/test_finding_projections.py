@@ -17,6 +17,7 @@ those labels surface on.
 from types import SimpleNamespace
 
 from app.utility.finding_projections import (
+    project_usdm_cdisc_result,
     project_usdm_cdisc_summary,
     project_usdm_d4k_summary,
 )
@@ -37,7 +38,6 @@ def _result(**overrides):
     without us having to import the real dataclass."""
     base = {
         "rules_executed": 0,
-        "rules_skipped": 0,
         "ct_packages_available": 0,
         "ct_packages_loaded": [],
         "execution_errors": [],
@@ -64,7 +64,6 @@ class TestProjectUsdmCdiscSummary:
     def test_happy_path_full_summary(self):
         result = _result(
             rules_executed=120,
-            rules_skipped=3,
             ct_packages_available=42,
             ct_packages_loaded=["sdtmct-2024-03", "adamct-2024-03"],
             execution_errors=[{"rule": "X"}, {"rule": "Y"}],
@@ -78,10 +77,10 @@ class TestProjectUsdmCdiscSummary:
             "version": "4-0",
             "file_path": "/tmp/study.json",
             "rules_executed": 120,
-            "rules_skipped": 3,
             "finding_count": 7,
             "rule_count": 2,
             "execution_error_count": 2,
+            "load_errors": [],
             "ct_packages_available": 42,
             "ct_packages_loaded": ["sdtmct-2024-03", "adamct-2024-03"],
             "ct_packages_loaded_count": 2,
@@ -118,6 +117,31 @@ class TestProjectUsdmCdiscSummary:
         summary = project_usdm_cdisc_summary(result)
         assert summary["finding_count"] == 5
         assert summary["rule_count"] == 3
+
+    def test_load_errors_passed_through(self):
+        result = _result(load_errors=["Rules not loaded: no API key"])
+        summary = project_usdm_cdisc_summary(result)
+        assert summary["load_errors"] == ["Rules not loaded: no API key"]
+
+
+class TestProjectUsdmCdiscResultSeverity:
+    @staticmethod
+    def _severities(finding) -> list[str]:
+        rows = project_usdm_cdisc_result(SimpleNamespace(findings=[finding]))
+        return [row["severity"] for row in rows]
+
+    def test_severity_from_finding_level(self):
+        errors = [{"instance_id": "A"}, {"instance_id": "B"}]
+        warning = SimpleNamespace(rule_id="CORE-1", errors=errors, level=30)
+        assert self._severities(warning) == ["warning", "warning"]
+        error = SimpleNamespace(rule_id="CORE-2", errors=errors, level=40)
+        assert self._severities(error) == ["error", "error"]
+
+    def test_severity_without_instance_errors(self):
+        assert self._severities(SimpleNamespace(errors=[], level=30)) == ["warning"]
+
+    def test_no_level_is_an_error(self):
+        assert self._severities(SimpleNamespace(errors=[{}])) == ["error"]
 
 
 # ---- d4k engine summary -----------------------------------------------
@@ -180,7 +204,6 @@ class TestProjectUsdmD4kSummary:
             "version": "",
             "file_path": "",
             "rules_executed": 7,
-            "rules_skipped": 0,
             "finding_count": 5,
             "rule_count": 2,  # two Failure outcomes with errors
             "success_count": 2,

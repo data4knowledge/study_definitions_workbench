@@ -721,14 +721,11 @@ def test_import_usdm_with_validation_findings(playwright: Playwright) -> None:
     login(page)
     delete_db(page)
 
-    # USDM v4 — rule failures, but the import still succeeds and the
-    # errors file is still downloadable.
+    # USDM v4 — despite its name, no_errors.json loads into the model but
+    # breaks many rules. The import still succeeds and the errors file is
+    # still downloadable.
     load_usdm(
-        page,
-        path,
-        "tests/test_files/usdm4/errors.json",
-        "4",
-        "Success: Import of",
+        page, path, "tests/test_files/usdm4/no_errors.json", "4", "Success: Import of"
     )
 
     page.get_by_role("link").first.click()
@@ -737,6 +734,31 @@ def test_import_usdm_with_validation_findings(playwright: Playwright) -> None:
     with page.expect_download() as download_info:
         page.get_by_role("link", name=" Errors File").click()
     _ = download_info.value
+
+    context.close()
+    browser.close()
+
+
+@pytest.mark.playwright
+def test_import_usdm_not_v4_model(playwright: Playwright) -> None:
+    """A file that does not load into the usdm4 model is refused with the
+    reason shown (issue 79). errors.json is a USDM 3.6 file."""
+    browser = playwright.chromium.launch(headless=False)
+    context = browser.new_context()
+    page = context.new_page()
+    path = filepath()
+    page.goto(url)
+
+    login(page)
+    delete_db(page)
+
+    load_usdm(
+        page,
+        path,
+        "tests/test_files/usdm4/errors.json",
+        "4",
+        "the file is not valid USDM v4",
+    )
 
     context.close()
     browser.close()

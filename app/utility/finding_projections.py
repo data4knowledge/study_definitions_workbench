@@ -192,9 +192,9 @@ def project_usdm_cdisc_result(result: Any) -> list[dict]:
     Section / element are reconstructed from the ``_format_error``
     output that CORE already ships: ``sectionNumber`` + ``sectionTitle``
     form the section label, and ``entity`` + ``instance_id`` together
-    identify the element.  Severity is always ``"error"`` because the
-    CDISC engine does not emit a warning/info vocabulary — everything
-    it surfaces is a real-data conformance failure.
+    identify the element.  Severity comes from the finding's ``level``,
+    which usdm4 takes from the DDF rule that the CORE rule implements;
+    a finding without one is an error.
     """
     if result is None or not hasattr(result, "findings"):
         return []
@@ -204,6 +204,7 @@ def project_usdm_cdisc_result(result: Any) -> list[dict]:
         rule_id = (getattr(finding, "rule_id", "") or "").strip()
         description = getattr(finding, "description", "") or ""
         base_message = getattr(finding, "message", "") or ""
+        severity = _level_to_severity(getattr(finding, "level", _LEVEL_ERROR))
         raw_errors = getattr(finding, "errors", []) or []
         if not raw_errors:
             # Finding reported without per-instance errors — surface
@@ -212,7 +213,7 @@ def project_usdm_cdisc_result(result: Any) -> list[dict]:
             projected.append(
                 {
                     "rule_id": rule_id,
-                    "severity": "error",
+                    "severity": severity,
                     "section": "",
                     "element": "",
                     "message": base_message,
@@ -226,7 +227,7 @@ def project_usdm_cdisc_result(result: Any) -> list[dict]:
             projected.append(
                 {
                     "rule_id": rule_id,
-                    "severity": "error",
+                    "severity": severity,
                     "section": _cdisc_section(formatted),
                     "element": _cdisc_element(formatted),
                     "message": _cdisc_message(base_message, formatted),
@@ -298,7 +299,6 @@ def project_usdm_d4k_summary(result: Any) -> dict:
         "version": "",
         "file_path": "",
         "rules_executed": int(result.count()),
-        "rules_skipped": 0,  # d4k engine doesn't surface a skipped count
         "finding_count": finding_count,
         "rule_count": rules_with_findings,
         "success_count": by_status["Success"],
@@ -347,10 +347,12 @@ def project_usdm_cdisc_summary(result: Any) -> dict:
         "version": getattr(result, "version", "") or "",
         "file_path": getattr(result, "file_path", "") or "",
         "rules_executed": int(getattr(result, "rules_executed", 0) or 0),
-        "rules_skipped": int(getattr(result, "rules_skipped", 0) or 0),
         "finding_count": finding_count,
         "rule_count": len(findings),
         "execution_error_count": len(execution_errors),
+        # Failures to load the rules or the CT.  With no rules loaded a
+        # run has no findings, which must not read as a clean file.
+        "load_errors": list(getattr(result, "load_errors", []) or []),
         "ct_packages_available": int(getattr(result, "ct_packages_available", 0) or 0),
         "ct_packages_loaded": ct_loaded,
         "ct_packages_loaded_count": len(ct_loaded),

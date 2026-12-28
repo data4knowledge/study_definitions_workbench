@@ -58,3 +58,26 @@ Branch `80-validation-export-fail`. Only this repo changed.
 **Figures.** Dave's first run: 752 passed, 1 failed, `test_import_m11_validation`. The import and version pages had lost their download form because they passed no id. After the fallback fix Dave's tests passed.
 
 **Rejected.** Raising `max_part_size` on the download routes. Every results page would still embed megabytes of findings and post them back on each download.
+
+## 2026-12-28 — SDW moved to usdm4 0.31, usdm4_protocol 0.12, usdm4_fhir 0.18
+
+No issue number or branch yet: changes in the working tree on `main`, not committed. Only this repo changed. raw_docx floor also moved, to 0.17.0, because usdm4_protocol needs it.
+
+**What broke.**
+- usdm4_protocol moved the SoA view from `soa/soa_model.py` to `views/soa_view.py`. SDW imported the old path, so the app did not start.
+- usdm4's `DataStore` lost `_klasses`, so the USDM JSON Explorer page failed.
+
+**What changed.**
+- `app/model/usdm_json.py` — SoA import path. `_m11_section_6` shows the narrative and then the intervention table; a narrative that holds a table is shown alone. usdm4_protocol now stores the section 6 overview text beside the table data, and the old either/or rule would have hidden the table.
+- `app/main.py` — the explorer builds its class and id map from `DataStore.all_instances()`.
+- `app/utility/finding_projections.py` — CDISC severity comes from the finding's `level` (was always error). `rules_skipped` removed, since usdm4 dropped it. New `load_errors`.
+- `app/routers/validate.py` — a failure to load the CDISC rules or CT is shown as a message, so a run with no rules does not read as clean.
+- `app/templates/validate/partials/results.html` — "Rules skipped" removed.
+- `requirements.txt`, `requirements-dev.txt` — new floors. README and `docs/deployment.md`: the CORE cache now holds only rules and CT.
+- Tests: `tests/test_main.py`, `tests/model/test_usdm_json.py`, `tests/routers/test_validate.py`, `tests/utility/test_finding_projections.py`.
+
+**Figures.** Dave's run: 752 passed, 6 failed, all golden files (Excel pilot, pilot multi, four M11). Goldens regenerated and compared old against new by script: no dangling references; in the M11 studies the only text gone from the narrative is WA42380's prior amendment table, now held as data. By script against usdm4 0.31.0: the app imports (SoA view stubbed, usdm4_protocol 0.11.0 and usdm4_fhir 0.16.0 from PyPI), and the explorer data for the Excel pilot is identical to that under usdm4 0.30.0. Ruff 0.17.8 clean: pinned in `requirements-dev.txt` as in the sibling repos, and its two UP017 findings fixed in `app/model/email_auth.py` (`datetime.UTC`).
+
+**Found, not this work.** usdm4 now finds a biomedical concept by its name before a synonym. The Excel pilot's "Adverse Event" activity therefore gets CDISC's retired concept C41331, a disposition one (DSDECOD, DSTERM, DSSTDTC), where it had Adverse Event Prespecified (AETERM, AESEV and so on). For usdm4 or the pilot workbook.
+
+**Open.** The M11 goldens once more at usdm4_protocol 0.12.0 (`docs/next_steps.md`).

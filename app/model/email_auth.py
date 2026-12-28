@@ -12,7 +12,7 @@ database (or Redis) if that becomes the deployment model.
 
 import secrets
 import smtplib
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from email.mime.text import MIMEText
 
 from d4k_ms_base.logger import application_logger
@@ -36,8 +36,7 @@ def generate_code(email: str) -> str:
         code = "".join(secrets.choice("0123456789") for _ in range(cfg.code_length))
     _pending_codes[email.lower()] = {
         "code": code,
-        "expires_at": datetime.now(timezone.utc)
-        + timedelta(minutes=cfg.code_expiry_minutes),
+        "expires_at": datetime.now(UTC) + timedelta(minutes=cfg.code_expiry_minutes),
     }
     return code
 
@@ -48,7 +47,7 @@ def verify_code(email: str, submitted_code: str) -> bool:
     pending = _pending_codes.get(email)
     if not pending:
         return False
-    if datetime.now(timezone.utc) > pending["expires_at"]:
+    if datetime.now(UTC) > pending["expires_at"]:
         _pending_codes.pop(email, None)
         return False
     if not secrets.compare_digest(pending["code"], (submitted_code or "").strip()):

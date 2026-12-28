@@ -343,8 +343,11 @@ async def get_version_usdm_explore(
     fullpath, _filename, _exists = files.path("usdm")
     datastore = DataStore(fullpath)
     datastore.decompose()
-    datastore._klasses.pop("Wrapper")
-    raw_json = json.dumps(datastore._klasses)
+    instances: dict[str, dict[str, dict]] = {}
+    for instance in datastore.all_instances():
+        klass = instances.setdefault(instance["instanceType"], {})
+        klass[instance["id"]] = instance
+    raw_json = json.dumps(instances)
     data = {"version": usdm.study_version(), "version_id": id, "json": raw_json}
     return templates.TemplateResponse(
         request, "study_versions/usdm_explore.html", {"user": user, "data": data}

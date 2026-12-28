@@ -1398,12 +1398,14 @@ class TestM11StructuredPanels:
         result = _build_usdm().study_design_interventions("design-1")
         assert result["text"] == "<div>intervention table</div>"
 
-    def test_section_6_narrative_wins(self, m11_export):
+    def test_section_6_narrative_then_table(self, m11_export):
         self._render(m11_export, {"interventions": "<div>intervention table</div>"})
         data = build_usdm_data()
         _add_section_6(data, "<p>Section 6 narrative</p>")
         result = _build_usdm(data).study_design_interventions("design-1")
-        assert result["text"] == "<p>Section 6 narrative</p>"
+        assert (
+            result["text"] == "<p>Section 6 narrative</p><div>intervention table</div>"
+        )
 
     def test_section_6_table_only_narrative_is_not_empty(self, m11_export):
         self._render(m11_export, {"interventions": "<div>intervention table</div>"})

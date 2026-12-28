@@ -7,7 +7,7 @@
    Layout follows the rest of the workbench: a header card carrying the
    run-level metadata (filename + the CDISC summary fields when
    present), then the findings card.  The CDISC engine surfaces a rich
-   per-run context (rules executed / skipped, execution errors, CT
+   per-run context (rules executed, execution errors, CT
    packages loaded) that has no equivalent on the d4k rules engine, so
    the summary block is conditional on ``data['summary']`` being a
    non-empty CDISC summary dict — see
@@ -95,7 +95,6 @@
           {% if summary %}
             {% if summary.get('version') %}{{ sep() }}{% if engine == 'm11' %}M11{% else %}USDM{% endif %}: {{ summary['version'] }}{% endif %}
             {{ sep() }}Rules executed: {{ summary['rules_executed'] }}
-            {% if engine == 'cdisc' %}{{ sep() }}Rules skipped: {{ summary['rules_skipped'] }}{% endif %}
             {{ sep() }}Findings: {{ summary['finding_count'] }} ({{ summary['rule_count'] }} rule{% if summary['rule_count'] != 1 %}s{% endif %})
             {% if engine == 'cdisc' %}
               {{ sep() }}Execution errors: {{ summary['execution_error_count'] }}

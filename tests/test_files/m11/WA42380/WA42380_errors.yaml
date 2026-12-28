@@ -20,35 +20,15 @@
   level: Info
   location:
     class_name: usdm4_protocol.m11.import_.extract.title_page.TitlePage
-    method_name: _title_table
+    method_name: process
   message: Found M11 title page table
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location: {}
-  message: Extracting title page field 'Sponsor Name and Address:' -> 'F. Hoffmann-La
-    Roche Ltd'
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Info
-  location: {}
-  message: Extracting title page field 'Device Manufacturer Name and Address:' ->
-    ''
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Info
-  location: {}
-  message: 'Names and addresses text: F. Hoffmann-La Roche Ltd'
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Info
-  location: {}
   message: 'Parsing names and address: raw result={''sponsor'': [''F. Hoffmann-La
-    Roche Ltd\n''], ''co_sponsor'': [], ''local_sponsor'': [], ''device'': []}'
+    Roche Ltd''], ''co_sponsor'': [], ''local_sponsor'': [], ''device'': []}'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -64,8 +44,8 @@
   location:
     class_name: usdm4_protocol.m11.import_.extract.title_page.TitlePage
     method_name: _get_organization_address_simple
-  message: 'Address result ''{''lines'': [''''], ''city'': '''', ''district'': '''',
-    ''state'': '''', ''postalCode'': '''', ''country'': ''''}'''
+  message: 'Address result ''{''lines'': [], ''city'': '''', ''district'': '''', ''state'':
+    '''', ''postalCode'': '''', ''country'': ''''}'''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -73,7 +53,7 @@
   location:
     class_name: usdm4_protocol.m11.import_.extract.title_page.TitlePage
     method_name: _get_organization_address
-  message: 'Organization address set to ''{''lines'': [''''], ''city'': '''', ''district'':
+  message: 'Organization address set to ''{''lines'': [], ''city'': '''', ''district'':
     '''', ''state'': '''', ''postalCode'': '''', ''country'': ''''}'''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
@@ -83,15 +63,15 @@
     class_name: usdm4_protocol.m11.import_.extract.title_page.TitlePage
     method_name: _extract_names_and_addresss
   message: 'Extracted organisation names and adddress: result={''sponsor'': {''name'':
-    ''F. Hoffmann-La Roche Ltd'', ''address'': {''lines'': [''''], ''city'': '''',
-    ''district'': '''', ''state'': '''', ''postalCode'': '''', ''country'': ''''}},
-    ''co_sponsor'': None, ''local_sponsor'': None, ''device'': None}'
+    ''F. Hoffmann-La Roche Ltd'', ''address'': {''lines'': [], ''city'': '''', ''district'':
+    '''', ''state'': '''', ''postalCode'': '''', ''country'': ''''}}, ''co_sponsor'':
+    None, ''local_sponsor'': None, ''device'': None}'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location: {}
-  message: Extracting title page field 'Acronym' -> ''
+  message: Extracting title page field 'Trial Acronym' -> ''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -103,38 +83,47 @@
 - extra: null
   level: Info
   location: {}
-  message: Extracting title page field 'Investigational Product Code' -> ''
+  message: Extracting title page field 'Sponsors Investigational Product Codes' ->
+    ''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location: {}
-  message: 'Extracting title page field ''Regulatory or Clinical Trial Identifier(s):''
-    -> ''EU CT Number: 2020-001154-22
-
-    IND Number: 148225
-
-    NCT Number: NCT04320615'''
+  message: "Medical expert name and addresse text: Medical Monitor Contact Information\
+    \ for All Sites\nMedical Monitor: Min Bao, M.D.\nMobile Telephone No.: \uF02B\
+    1 (650) 296-3298\n\nAlternate Medical Monitor Contact Information for All Sites\n\
+    Medical Monitor: Balpreet Matharu, M.D.\nMobile Telephone No.: \uF02B 44 7834814352\n\
+    \nTo ensure the safety of study patients, an Emergency Medical Call Center will\
+    \ be available 24 hours per day, 7 days per week, in case the above-listed contacts\
+    \ cannot be reached. The Emergency Medical Call Center will connect the investigator\
+    \ with an Emergency Medical Contact, provide medical translation service if necessary,\
+    \ and track all calls. Contact information, including toll-free numbers for the\
+    \ Emergency Medical Call Center, will be distributed to investigators."
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
-  location: {}
-  message: Extracting title page field 'Medical Expert Contact:' -> ''
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Warning
   location:
     class_name: usdm4_protocol.m11.import_.extract.title_page.TitlePage
     method_name: _extract_names_and_addresss
-  message: Failed to find medical expert name and addresse text
+  message: 'Extracted medical expert {''name'': None, ''reference'': [''Medical Monitor
+    Contact Information for All Sites'', ''Medical Monitor: Min Bao, M.D.'', ''Mobile
+    Telephone No.: \uf02b1 (650) 296-3298'', ''Alternate Medical Monitor Contact Information
+    for All Sites'', ''Medical Monitor: Balpreet Matharu, M.D.'', ''Mobile Telephone
+    No.: \uf02b 44 7834814352'', ''To ensure the safety of study patients, an Emergency
+    Medical Call Center will be available 24 hours per day, 7 days per week, in case
+    the above-listed contacts cannot be reached. The Emergency Medical Call Center
+    will connect the investigator with an Emergency Medical Contact, provide medical
+    translation service if necessary, and track all calls. Contact information, including
+    toll-free numbers for the Emergency Medical Call Center, will be distributed to
+    investigators.'']}'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location: {}
-  message: Extracting title page field 'Original Protocol' -> 'No'
+  message: Extracting title page field 'Original Protocol Indicator' -> 'No'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -154,19 +143,23 @@
 - extra: null
   level: Info
   location: {}
-  message: Extracting title page field 'Short Title' -> ''
+  message: Extracting title page field 'Trial Short Title' -> ''
+  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
+  type: ''
+- extra: null
+  level: Info
+  location:
+    class_name: usdm4_protocol.m11.import_.extract.title_page.TitlePage
+    method_name: _extract_sponsor_signatory_details
+  message: 'Extracted sponsor signatory {''name'': None, ''job_title'': None, ''reference'':
+    [''{This protocol was approved via electronic signature as described on the approval
+    page appended to the document.}'']}'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location: {}
-  message: Extracting title page field 'Sponsor Signatory' -> ''
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Info
-  location: {}
-  message: Extracting title page field 'Investigational Product Name' -> ''
+  message: Extracting title page field 'Nonproprietary Names' -> ''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -185,6 +178,13 @@
   level: Info
   location: {}
   message: Extracting title page field 'Trial Phase' -> 'Phase III'
+  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
+  type: ''
+- extra: null
+  level: Info
+  location: {}
+  message: Extracting title page field 'Sponsor Approval Date' -> 'See electronic
+    date stamp'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -218,8 +218,8 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4_protocol.m11.import_.extract.title_page.TitlePage
-    method_name: _get_regulatory_identifiers_simple
+    class_name: usdm4_protocol.common.extract.regulatory_identifiers.RegulatoryIdentifiers
+    method_name: _simple_identifiers
   message: 'Found regulatory identifiers: NCT=[''NCT04320615''], IND=[''148225''],
     EMA=[''2020-001154-22''], jRCT=[], WHO=[], NMPA=[]'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -235,7 +235,7 @@
     where: null
   level: Error
   location:
-    class_name: usdm4_protocol.soa.soa_extractor.SoA
+    class_name: usdm4_protocol.soa.schedule_of_activities.ScheduleOfActivities
     method_name: process
   message: 'SoA not read: the SoA reader needs an AI provider and none is available'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -243,7 +243,7 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4_protocol.m11.import_.extract.interventions.Interventions
+    class_name: usdm4_protocol.common.extract.interventions.Interventions
     method_name: process
   message: No Trial Intervention table found; using AI narrative extraction
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -276,7 +276,7 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4_protocol.m11.import_.extract.amendments.Amendments
+    class_name: usdm4_protocol.common.extract.amendments.Amendments
     method_name: _find_amendment_section
   message: Found amendment section at index 1
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -284,7 +284,7 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4_protocol.m11.import_.extract.amendments.Amendments
+    class_name: usdm4_protocol.common.extract.amendments.Amendments
     method_name: _amendment_table
   message: Amendment table found
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -305,7 +305,7 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4_protocol.m11.import_.extract.amendments.Amendments
+    class_name: usdm4_protocol.common.extract.amendments.Amendments
     method_name: _reasons
   message: 'Amendment reasons found {''primary'': ''To better align with the statistical
     analysis plan (SAP)'', ''secondary'': ''Minor changes have been made to improve
@@ -329,7 +329,7 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4_protocol.m11.import_.extract.amendments.Amendments
+    class_name: usdm4_protocol.common.extract.amendments.Amendments
     method_name: _changes_table
   message: Amendment changes table found
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -371,48 +371,53 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4_protocol.m11.import_.extract.amendments.Amendments
+    class_name: usdm4_protocol.common.extract.amendments.Amendments
     method_name: process
-  message: 'Amendment information {''amendment_details'': ''<p><b>Amendment Details</b></p>\n<p>This
-    protocol has been amended previously. Details of prior amendments are presented
-    in Prior Protocol Amendment(s).</p>\n<p></p>\n<p><b>Current Amendment</b></p>\n<p>The
-    table below describes the current amendment.</p>'', ''identifier'': ''3'', ''scope'':
-    {''global'': True, ''countries'': [], ''regions'': [], ''sites'': [], ''unknown'':
-    []}, ''enrollment'': None, ''reasons'': {''primary'': ''To better align with the
-    statistical analysis plan (SAP)'', ''secondary'': ''Minor changes have been made
-    to improve clarity and consistency.''}, ''summary'': '''', ''impact'': {''safety_and_rights'':
-    {''safety'': {''substantial'': False, ''reason'': ''''}, ''rights'': {''substantial'':
-    False, ''reason'': ''''}}, ''reliability_and_robustness'': {''reliability'': {''substantial'':
-    False, ''reason'': ''''}, ''robustness'': {''substantial'': False, ''reason'':
-    ''''}}}, ''changes'': [{''description'': ''Additional secondary efficacy endpoint
-    of time to recovery was added'', ''rationale'': ''To facilitate comparison with
-    other trials of treatments for COVID-19'', ''section'': ''Sections 2.1.2 and 6.4.2''},
-    {''description'': ''Text on the sample size and power calculation was updated
-    to incorporate the increased enrollment target to maintain 90% power for the primary
-    endpoint, as described in the SAP'', ''rationale'': ''The potential for an increase
-    in enrollment was included in Version 2 of the protocol, and the confirmation
-    of increased enrollment was communicated to sites, Agencies, and ethics committees
-    in the week of 4 May 2020.'', ''section'': ''Sections 3.1, 4.1, 6.1, 9.5''}, {''description'':
-    ''Geographic stratification factors were updated'', ''rationale'': ''To address
-    the inclusion of only North American and Europe because no sites outside of these
-    regions were included in the study'', ''section'': ''Sections 3.1, 4.2.1, 6.1,
-    6.4.2''}, {''description'': ''Text on the reporting of pregnancies in partner
-    of male patients was removed'', ''rationale'': ''To align with the informed consent
-    form and recommendations for tocilizumab in other indications'', ''section'':
-    ''Section 5.4.3''}, {''description'': ''The method of analysis for the primary
-    endpoint was updated'', ''rationale'': ''To utilize a non-parametric method that
-    was determined to be a more appropriate method, as described in the SAP'', ''section'':
-    ''Sections 6.1 and 6.4.1''}, {''description'': ''The method of analysis for the
-    secondary endpoint of clinical status at additional timepoints was updated'',
-    ''rationale'': ''To utilize a non-parametric method that was determined to be
-    a more appropriate method, as described in the SAP'', ''section'': ''Section 6.4.2''},
-    {''description'': ''Selected secondary efficacy endpoints were specified as key
-    secondary endpoints'', ''rationale'': ''To address Type I error control, as described
-    in the SAP'', ''section'': ''Section 6.4.2''}, {''description'': ''For clarity
-    and as described in the SAP, language on the planned interim analyses was updated'',
-    ''rationale'': ''Updated to address the increased enrollment target to maintain
-    90% power for the primary endpoint and the criteria for not conducting the interim
-    analyses'', ''section'': ''Section 6.9''}]}'
+  message: 'Amendment information {''identifier'': ''3'', ''scope'': {''global'':
+    True, ''countries'': [], ''regions'': [], ''sites'': [], ''unknown'': []}, ''reasons'':
+    {''primary'': ''To better align with the statistical analysis plan (SAP)'', ''secondary'':
+    ''Minor changes have been made to improve clarity and consistency.''}, ''summary'':
+    '''', ''impact'': {''safety_and_rights'': {''safety'': {''substantial'': False,
+    ''reason'': ''''}, ''rights'': {''substantial'': False, ''reason'': ''''}}, ''reliability_and_robustness'':
+    {''reliability'': {''substantial'': False, ''reason'': ''''}, ''robustness'':
+    {''substantial'': False, ''reason'': ''''}}}, ''changes'': [{''description'':
+    ''Additional secondary efficacy endpoint of time to recovery was added'', ''rationale'':
+    ''To facilitate comparison with other trials of treatments for COVID-19'', ''section'':
+    ''Sections 2.1.2 and 6.4.2''}, {''description'': ''Text on the sample size and
+    power calculation was updated to incorporate the increased enrollment target to
+    maintain 90% power for the primary endpoint, as described in the SAP'', ''rationale'':
+    ''The potential for an increase in enrollment was included in Version 2 of the
+    protocol, and the confirmation of increased enrollment was communicated to sites,
+    Agencies, and ethics committees in the week of 4 May 2020.'', ''section'': ''Sections
+    3.1, 4.1, 6.1, 9.5''}, {''description'': ''Geographic stratification factors were
+    updated'', ''rationale'': ''To address the inclusion of only North American and
+    Europe because no sites outside of these regions were included in the study'',
+    ''section'': ''Sections 3.1, 4.2.1, 6.1, 6.4.2''}, {''description'': ''Text on
+    the reporting of pregnancies in partner of male patients was removed'', ''rationale'':
+    ''To align with the informed consent form and recommendations for tocilizumab
+    in other indications'', ''section'': ''Section 5.4.3''}, {''description'': ''The
+    method of analysis for the primary endpoint was updated'', ''rationale'': ''To
+    utilize a non-parametric method that was determined to be a more appropriate method,
+    as described in the SAP'', ''section'': ''Sections 6.1 and 6.4.1''}, {''description'':
+    ''The method of analysis for the secondary endpoint of clinical status at additional
+    timepoints was updated'', ''rationale'': ''To utilize a non-parametric method
+    that was determined to be a more appropriate method, as described in the SAP'',
+    ''section'': ''Section 6.4.2''}, {''description'': ''Selected secondary efficacy
+    endpoints were specified as key secondary endpoints'', ''rationale'': ''To address
+    Type I error control, as described in the SAP'', ''section'': ''Section 6.4.2''},
+    {''description'': ''For clarity and as described in the SAP, language on the planned
+    interim analyses was updated'', ''rationale'': ''Updated to address the increased
+    enrollment target to maintain 90% power for the primary endpoint and the criteria
+    for not conducting the interim analyses'', ''section'': ''Section 6.9''}]}'
+  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
+  type: ''
+- extra: null
+  level: Info
+  location:
+    class_name: usdm4_protocol.common.extract.prior_amendments.PriorAmendments
+    method_name: process
+  message: 'Section 12.3 read: 1 prior amendment(s), 0 change(s); tables removed from
+    the narrative'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -440,20 +445,12 @@
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
-  level: Debug
+  level: Warning
   location:
     class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
-    method_name: _create_address
-  message: 'Creating address, source data: {''lines'': [''''], ''city'': '''', ''district'':
-    '''', ''state'': '''', ''postalCode'': '''', ''country'': ''''}'
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Info
-  location:
-    class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
-    method_name: _create_address
-  message: 'Address set to '
+    method_name: _add_identifier
+  message: 'Organization ''F. Hoffmann-La Roche Ltd'' has a description, which a USDM
+    organization cannot hold; not recorded: The sponsor organization'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -461,9 +458,18 @@
   location:
     class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
     method_name: _create_address
-  message: 'Creating address, source data: {''lines'': [''National Library of Medicine'',
-    ''8600 Rockville Pike''], ''city'': ''Bethesda'', ''district'': '''', ''state'':
-    ''MD'', ''postalCode'': ''20894'', ''country'': ''USA''}'
+  message: 'Creating address, source data: lines=[] city='''' district='''' state=''''
+    postalCode='''' country='''''
+  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
+  type: ''
+- extra: null
+  level: Debug
+  location:
+    class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
+    method_name: _create_address
+  message: 'Creating address, source data: lines=[''National Library of Medicine'',
+    ''8600 Rockville Pike''] city=''Bethesda'' district='''' state=''MD'' postalCode=''20894''
+    country=''USA'''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -480,9 +486,8 @@
   location:
     class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
     method_name: _create_address
-  message: 'Creating address, source data: {''lines'': [''10903 New Hampshire Ave''],
-    ''city'': ''Silver Spring'', ''district'': '''', ''state'': ''MD'', ''postalCode'':
-    ''20903'', ''country'': ''USA''}'
+  message: 'Creating address, source data: lines=[''10903 New Hampshire Ave''] city=''Silver
+    Spring'' district='''' state=''MD'' postalCode=''20903'' country=''USA'''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -499,9 +504,8 @@
   location:
     class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
     method_name: _create_address
-  message: 'Creating address, source data: {''lines'': [''Domenico Scarlattilaan 6''],
-    ''city'': ''Amsterdam'', ''district'': '''', ''state'': '''', ''postalCode'':
-    ''1083 HS'', ''country'': ''NL''}'
+  message: 'Creating address, source data: lines=[''Domenico Scarlattilaan 6''] city=''Amsterdam''
+    district='''' state='''' postalCode=''1083 HS'' country=''NL'''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -516,7 +520,7 @@
   level: Debug
   location:
     class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
-    method_name: execute
+    method_name: _create_role_organizations
   message: Processing co_sponsor, None
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
@@ -524,7 +528,7 @@
   level: Debug
   location:
     class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
-    method_name: execute
+    method_name: _create_role_organizations
   message: Processing local_sponsor, None
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
@@ -532,22 +536,14 @@
   level: Debug
   location:
     class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
-    method_name: execute
+    method_name: _create_role_organizations
   message: Processing device_manufacturer, None
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Warning
   location:
-    class_name: usdm4.assembler.identification_assembler.IdentificationAssembler
-    method_name: execute
-  message: No medical expert contact information detected
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Warning
-  location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.parsing
     method_name: to_date
   message: No date detected for 'See electronic date stamp'; treating as absent.
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -556,32 +552,32 @@
   level: Warning
   location:
     class_name: usdm4.assembler.document_assembler.DocumentAssembler
-    method_name: _create_date
+    method_name: execute
   message: No document approval date detected
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: document_status
-  message: Document status 'FINAL' decoded as 'C25508', 'Final'
+  message: Document status 'FINAL' decoded as 'C25508'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: sex
-  message: Sex 'FEMALE' decoded as 'C16576', 'Female'
+  message: Sex 'FEMALE' decoded as 'C16576'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: sex
-  message: Sex 'MALE' decoded as 'C20197', 'Male'
+  message: Sex 'MALE' decoded as 'C20197'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -596,74 +592,89 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: age_unit
-  message: Age unit 'YEARS' decoded as 'C29848', 'Year'
+  message: Age unit 'YEARS' decoded as 'C29848'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: age_unit
-  message: Age unit 'YEARS' decoded as 'C29848', 'Year'
+  message: Age unit 'YEARS' decoded as 'C29848'
+  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
+  type: ''
+- extra: null
+  level: Info
+  location:
+    class_name: usdm4.assembler.encoder.Encoder
+    method_name: amendment_reason
+  message: 'Amendment reason ''Other: Not in source document'' decoded as ''C17649'''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location: {}
-  message: 'Amendment assembler source data {''identifier'': ''3'', ''summary'': '''',
-    ''reasons'': {''primary'': ''To better align with the statistical analysis plan
-    (SAP)'', ''secondary'': ''Minor changes have been made to improve clarity and
-    consistency.''}, ''impact'': {''safety_and_rights'': {''safety'': {''substantial'':
-    False, ''reason'': ''''}, ''rights'': {''substantial'': False, ''reason'': ''''}},
-    ''reliability_and_robustness'': {''reliability'': {''substantial'': False, ''reason'':
-    ''''}, ''robustness'': {''substantial'': False, ''reason'': ''''}}}, ''enrollment'':
-    None, ''scope'': {''global'': True, ''unknown'': [], ''countries'': [], ''regions'':
-    [], ''sites'': []}, ''changes'': [{''section'': ''Sections 2.1.2 and 6.4.2'',
-    ''description'': ''Additional secondary efficacy endpoint of time to recovery
-    was added'', ''rationale'': ''To facilitate comparison with other trials of treatments
-    for COVID-19''}, {''section'': ''Sections 3.1, 4.1, 6.1, 9.5'', ''description'':
-    ''Text on the sample size and power calculation was updated to incorporate the
-    increased enrollment target to maintain 90% power for the primary endpoint, as
-    described in the SAP'', ''rationale'': ''The potential for an increase in enrollment
-    was included in Version 2 of the protocol, and the confirmation of increased enrollment
-    was communicated to sites, Agencies, and ethics committees in the week of 4 May
-    2020.''}, {''section'': ''Sections 3.1, 4.2.1, 6.1, 6.4.2'', ''description'':
-    ''Geographic stratification factors were updated'', ''rationale'': ''To address
-    the inclusion of only North American and Europe because no sites outside of these
-    regions were included in the study''}, {''section'': ''Section 5.4.3'', ''description'':
-    ''Text on the reporting of pregnancies in partner of male patients was removed'',
-    ''rationale'': ''To align with the informed consent form and recommendations for
-    tocilizumab in other indications''}, {''section'': ''Sections 6.1 and 6.4.1'',
-    ''description'': ''The method of analysis for the primary endpoint was updated'',
-    ''rationale'': ''To utilize a non-parametric method that was determined to be
-    a more appropriate method, as described in the SAP''}, {''section'': ''Section
-    6.4.2'', ''description'': ''The method of analysis for the secondary endpoint
-    of clinical status at additional timepoints was updated'', ''rationale'': ''To
-    utilize a non-parametric method that was determined to be a more appropriate method,
-    as described in the SAP''}, {''section'': ''Section 6.4.2'', ''description'':
-    ''Selected secondary efficacy endpoints were specified as key secondary endpoints'',
-    ''rationale'': ''To address Type I error control, as described in the SAP''},
-    {''section'': ''Section 6.9'', ''description'': ''For clarity and as described
-    in the SAP, language on the planned interim analyses was updated'', ''rationale'':
-    ''Updated to address the increased enrollment target to maintain 90% power for
-    the primary endpoint and the criteria for not conducting the interim analyses''}]}'
+  message: Amendment assembler source data identifier='3' summary='' reasons=AmendmentReasons(primary='To
+    better align with the statistical analysis plan (SAP)', secondary='Minor changes
+    have been made to improve clarity and consistency.') impact=AmendmentImpact(safety_and_rights=SafetyAndRights(safety=SubstantialChange(substantial=False,
+    reason=''), rights=SubstantialChange(substantial=False, reason='')), reliability_and_robustness=ReliabilityAndRobustness(reliability=SubstantialChange(substantial=False,
+    reason=''), robustness=SubstantialChange(substantial=False, reason=''))) enrollment=[]
+    scope=AmendmentScope(global_=True, unknown=[], countries=[], regions=[], sites=[])
+    changes=[AmendmentChange(section='Sections 2.1.2 and 6.4.2', description='Additional
+    secondary efficacy endpoint of time to recovery was added', rationale='To facilitate
+    comparison with other trials of treatments for COVID-19'), AmendmentChange(section='Sections
+    3.1, 4.1, 6.1, 9.5', description='Text on the sample size and power calculation
+    was updated to incorporate the increased enrollment target to maintain 90% power
+    for the primary endpoint, as described in the SAP', rationale='The potential for
+    an increase in enrollment was included in Version 2 of the protocol, and the confirmation
+    of increased enrollment was communicated to sites, Agencies, and ethics committees
+    in the week of 4 May 2020.'), AmendmentChange(section='Sections 3.1, 4.2.1, 6.1,
+    6.4.2', description='Geographic stratification factors were updated', rationale='To
+    address the inclusion of only North American and Europe because no sites outside
+    of these regions were included in the study'), AmendmentChange(section='Section
+    5.4.3', description='Text on the reporting of pregnancies in partner of male patients
+    was removed', rationale='To align with the informed consent form and recommendations
+    for tocilizumab in other indications'), AmendmentChange(section='Sections 6.1
+    and 6.4.1', description='The method of analysis for the primary endpoint was updated',
+    rationale='To utilize a non-parametric method that was determined to be a more
+    appropriate method, as described in the SAP'), AmendmentChange(section='Section
+    6.4.2', description='The method of analysis for the secondary endpoint of clinical
+    status at additional timepoints was updated', rationale='To utilize a non-parametric
+    method that was determined to be a more appropriate method, as described in the
+    SAP'), AmendmentChange(section='Section 6.4.2', description='Selected secondary
+    efficacy endpoints were specified as key secondary endpoints', rationale='To address
+    Type I error control, as described in the SAP'), AmendmentChange(section='Section
+    6.9', description='For clarity and as described in the SAP, language on the planned
+    interim analyses was updated', rationale='Updated to address the increased enrollment
+    target to maintain 90% power for the primary endpoint and the criteria for not
+    conducting the interim analyses')] prior_amendments=[PriorAmendmentInput(identifier='2',
+    approval_date='14/APR/2020', enrollment=[], changes=[])] prior_amendments_location=''
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Warning
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: amendment_reason
   message: Unable to decode amendment reason 'To better align with the statistical
     analysis plan (SAP)'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
+  level: Info
+  location:
+    class_name: usdm4.assembler.encoder.Encoder
+    method_name: amendment_reason
+  message: Amendment reason 'To better align with the statistical analysis plan (SAP)'
+    decoded as 'C17649'
+  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
+  type: ''
+- extra: null
   level: Warning
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: amendment_reason
   message: Unable to decode amendment reason 'Minor changes have been made to improve
     clarity and consistency.'
@@ -672,31 +683,10 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4.assembler.amendments_assembler.AmendmentsAssembler
-    method_name: _create_scope
-  message: Created scope of type Global
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Info
-  location: {}
-  message: 'Scopes created in assembler, geo: [GeographicScope(id=''GeographicScope_1'',
-    extensionAttributes=[], type=Code(id=''Code_44'', extensionAttributes=[], code=''C68846'',
-    codeSystem=''http://www.cdisc.org'', codeSystemVersion=''2026-03-27'', decode=''Global'',
-    instanceType=''Code''), code=None, instanceType=''GeographicScope'')], sites:
-    None'
-  timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
-  type: ''
-- extra: null
-  level: Info
-  location:
-    class_name: usdm4.assembler.amendments_assembler.AmendmentsAssembler
-    method_name: _create_amendment_impact
-  message: 'Creating amendment impacts using {''safety_and_rights'': {''safety'':
-    {''substantial'': False, ''reason'': ''''}, ''rights'': {''substantial'': False,
-    ''reason'': ''''}}, ''reliability_and_robustness'': {''reliability'': {''substantial'':
-    False, ''reason'': ''''}, ''robustness'': {''substantial'': False, ''reason'':
-    ''''}}}'
+    class_name: usdm4.assembler.encoder.Encoder
+    method_name: amendment_reason
+  message: Amendment reason 'Minor changes have been made to improve clarity and consistency.'
+    decoded as 'C17649'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
@@ -940,7 +930,7 @@
 - extra: null
   level: Warning
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: intervention_model
   message: Intervention model '' not decoded; defaulting to 'Parallel Study'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -948,343 +938,336 @@
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: phase
-  message: Trial phase 'III' decoded as 'C15602', 'Phase 3', using M11 decode
+  message: Trial phase 'III' decoded as 'C15602'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: control_type
-  message: Control type 'Placebo' decoded as 'C49648', 'Placebo'
+  message: Control type 'PLACEBO' decoded as 'C49648'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: site_distribution
-  message: Site distribution 'Multicentre' decoded as 'C217005', 'Multicenter Study'
+  message: Site distribution 'MULTICENTRE' decoded as 'C217005'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: site_geographic_scope
-  message: Site geographic scope 'Multiple Countries' decoded as 'C217007', 'Multiple
-    Countries'
+  message: Site geographic scope 'MULTIPLE COUNTRIES' decoded as 'C217007'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: intervention_assignment_method
-  message: Intervention assignment method 'Randomisation' decoded as 'C46079', 'Randomized
-    Controlled Clinical Trial'
+  message: Intervention assignment method 'RANDOMISATION' decoded as 'C46079'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: blinding_schema
-  message: Blinding schema 'Double Blind' decoded as 'C15228', 'Double Blind Study'
+  message: Blinding schema 'DOUBLE BLIND' decoded as 'C15228'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: blinded_role
-  message: Blinded role 'Participant' decoded as 'C41189', 'Study Subject'
+  message: Blinded role 'PARTICIPANT' decoded as 'C41189'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: blinded_role
-  message: Blinded role 'Sponsor' decoded as 'C70793', 'Clinical Study Sponsor'
+  message: Blinded role 'SPONSOR' decoded as 'C70793'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: independent_committee
-  message: Independent committee 'Independent Data Monitoring Committee' decoded as
-    'C142578', 'Independent Data Monitoring Committee'
+  message: Independent committee 'INDEPENDENT DATA MONITORING COMMITTEE' decoded as
+    'C142578'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'PRIMARY' decoded as 'C94496', 'Primary Endpoint'
+  message: Endpoint level 'PRIMARY' decoded as 'C94496'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: objective_level
-  message: Objective level 'PRIMARY' decoded as 'C85826', 'Trial Primary Objective'
+  message: Objective level 'PRIMARY' decoded as 'C85826'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'SECONDARY' decoded as 'C139173', 'Secondary Endpoint'
+  message: Endpoint level 'SECONDARY' decoded as 'C139173'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: objective_level
-  message: Objective level 'SECONDARY' decoded as 'C85827', 'Trial Secondary Objective'
+  message: Objective level 'SECONDARY' decoded as 'C85827'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: objective_level
-  message: Objective level 'EXPLORATORY' decoded as 'C163559', 'Trial Exploratory
-    Objective'
+  message: Objective level 'EXPLORATORY' decoded as 'C163559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: objective_level
-  message: Objective level 'EXPLORATORY' decoded as 'C163559', 'Trial Exploratory
-    Objective'
+  message: Objective level 'EXPLORATORY' decoded as 'C163559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: objective_level
-  message: Objective level 'EXPLORATORY' decoded as 'C163559', 'Trial Exploratory
-    Objective'
+  message: Objective level 'EXPLORATORY' decoded as 'C163559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: objective_level
-  message: Objective level 'EXPLORATORY' decoded as 'C163559', 'Trial Exploratory
-    Objective'
+  message: Objective level 'EXPLORATORY' decoded as 'C163559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: endpoint_level
-  message: Endpoint level 'EXPLORATORY' decoded as 'C170559', 'Exploratory Endpoint'
+  message: Endpoint level 'EXPLORATORY' decoded as 'C170559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Info
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.encoder.Encoder
     method_name: objective_level
-  message: Objective level 'EXPLORATORY' decoded as 'C163559', 'Trial Exploratory
-    Objective'
+  message: Objective level 'EXPLORATORY' decoded as 'C163559'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
 - extra: null
   level: Warning
   location:
-    class_name: usdm4.encoder.encoder.Encoder
+    class_name: usdm4.assembler.parsing
     method_name: to_date
   message: No date detected for 'See electronic date stamp'; treating as absent.
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
@@ -1293,7 +1276,7 @@
   level: Warning
   location:
     class_name: usdm4.assembler.study_assembler.StudyAssembler
-    method_name: _create_date
+    method_name: execute
   message: No sponsor approval date detected
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''
@@ -1301,7 +1284,7 @@
   level: Info
   location:
     class_name: usdm4.assembler.study_assembler.StudyAssembler
-    method_name: _get_study_name_label
+    method_name: _study_name_and_label
   message: Study name set to 'WA42380'
   timestamp: YYYY-MM-DD HH:MM:SS.nnnnnn
   type: ''

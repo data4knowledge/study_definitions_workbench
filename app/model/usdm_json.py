@@ -21,7 +21,7 @@ from usdm4_fhir.soa.export.export_soa import ExportSoA as FHIRSoA
 from usdm4_protocol.cpt.views.document_view import DocumentView as CPTDocumentView
 from usdm4_protocol.m11.export.m11_export import M11Export
 from usdm4_protocol.m11.views.document_view import DocumentView as M11DocumentView
-from usdm4_protocol.soa.soa_model import SoA
+from usdm4_protocol.views.soa_view import SoA
 
 from app.configuration.configuration import application_configuration
 from app.database.file_import import FileImport
@@ -316,9 +316,8 @@ class USDMJson:
     def study_design_interventions(self, id: str):
         design = self._study_design(id)
         if design:
-            # M11 section 6 is structured (empty narrative) or narrative,
-            # never both. Structured: the intervention table from the data.
-            # Narrative: section 6's own text. Neither: the old 6.1 lookup.
+            # M11 section 6: its narrative, then the intervention table from
+            # the data. Neither: the old 6.1 lookup.
             text = self._m11_section_6() if self.m11 else ""
             if not text:
                 section = None
@@ -524,11 +523,17 @@ class USDMJson:
         return M11Export(self._wrapper, Errors()).structured_section(name) or ""
 
     def _m11_section_6(self) -> str:
+        """Section 6 as the M11 protocol view renders it: the narrative
+        overview, then the intervention table from the data. A table is
+        held as data or in the narrative, never both, so a narrative that
+        holds a table is shown alone."""
         section = self._section_by_number("6")
         narrative = self._section_item(section) if section else ""
         if self._is_empty_html(narrative):
             return self._structured_section("interventions")
-        return narrative
+        if get_soup(narrative).find("table") is not None:
+            return narrative
+        return narrative + self._structured_section("interventions")
 
     @staticmethod
     def _is_empty_html(html: str) -> bool:
